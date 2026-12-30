@@ -1,0 +1,33 @@
+{
+  "manifest_version": "0.3",
+  "name": "ai-usage-dashboard",
+  "display_name": "AI 用量看板",
+  "version": "1.0.0",
+  "description": "在本机分析指定用量日志，返回去重后的 Token 统计、趋势和匿名排行。",
+  "author": {
+    "name": "ysa688422-png"
+  },
+  "homepage": "https://github.com/ysa688422-png/ai-usage-dashboard",
+  "icon": "mcp/icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "mcp/server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/mcp/server.cjs"
+      ],
+      "env": {
+        "USAGE_FILE": "${user_config.source_file}"
+      }
+    }
+  },
+  "user_config": {
+    "source_file": {
+      "type": "file",
+      "title": "本地文件（可留空）",
+      "description": "UTF-8 .jsonl 用量日志，最多 32 MiB。不选文件也能试用模拟数据。",
+      "required": false
+    }
+  }
+}

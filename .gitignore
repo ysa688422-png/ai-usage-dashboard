@@ -15,3 +15,8 @@ exports/
 .env.*
 .DS_Store
 node_modules/
+
+# Tracked desktop extension specification
+!/manifest.json
+/dist/
+*.mcpb

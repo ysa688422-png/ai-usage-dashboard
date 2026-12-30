@@ -1,11 +1,11 @@
-name: Offline checks
+name: Verify packages
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,4 +13,48 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/*.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test tools and the two unpacked distributions
+        run: |
+          node --check setup.js
+          node --test tests/*.test.cjs
+          python scripts/package.py
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          for kind in zip mcpb; do
+            folder="$RUNNER_TEMP/pkg-$kind"
+            unzip -q "dist/ai-usage-dashboard.$kind" -d "$folder"
+            TEST_BUNDLE="$folder" node --test tests/stdio.test.cjs
+          done
+      - name: Validate the MCPB manifest
+        run: npx --yes --ignore-scripts @anthropic-ai/mcpb@2.1.2 validate manifest.json
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Capture the example without local paths
+        run: |
+          if ! fc-match -f '%{family}' 'Noto Sans CJK SC' | grep -q 'CJK'; then
+            sudo apt-get update -qq
+            sudo apt-get -q install -y fonts-noto-cjk
+          fi
+          mkdir -p "$RUNNER_TEMP/previews"
+          capture() {
+            timeout 40 google-chrome --headless --no-first-run --disable-background-networking \
+              --user-data-dir="$RUNNER_TEMP/chrome-$1" --window-size=1280,800 \
+              --screenshot="$RUNNER_TEMP/previews/$1.png" "file://$PWD/$2"
+            test -s "$RUNNER_TEMP/previews/$1.png"
+          }
+          capture connect 'start.html#example'
+          capture dashboard index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: ${{ runner.temp }}/previews/*.png
+          if-no-files-found: error
+          retention-days: 3
