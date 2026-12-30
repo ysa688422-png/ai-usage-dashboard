@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AI 用量看板</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="usage.js"></script>
+  <script defer src="stats.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="row">
+        <h1>AI 用量看板</h1>
+        <div class="actions">
+          <button id="reset">恢复示例</button>
+          <button id="clear">清除数据</button>
+          <button id="choose">选择用量文件</button>
+          <input type="file" id="files" multiple accept=".jsonl" hidden>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      <p id="error" role="alert"></p>
+      <noscript>请启用 JavaScript 后重新打开页面。</noscript>
+    </header>
+    <div id="results" hidden>
+      <section aria-label="全部记录概览" class="summary">
+        <div><span>累计 Token</span><strong id="total"></strong></div>
+        <div><span>活跃会话</span><strong id="sessions"></strong></div>
+        <div><span>项目</span><strong id="projects"></strong></div>
+        <div><span>模型类别</span><strong id="models"></strong></div>
+      </section>
+      <section class="card">
+        <div class="row"><h2>每日用量</h2><div id="days" role="group" aria-label="趋势天数"></div></div>
+        <div class="row">
+          <b id="day"></b>
+          <div id="legend"></div>
+        </div>
+        <div class="plot">
+          <div id="axis" aria-hidden="true"></div>
+          <div id="bars" role="group" aria-label="每天的 Token 量"></div>
+        </div>
+        <div class="row scale"><span id="from"></span><span>悬停或轻触看时段</span><span id="to"></span></div>
+      </section>
+      <section class="card">
+        <div class="row"><h2>24 小时时段分布</h2><span id="hour"></span></div>
+        <div id="hours" role="group" aria-label="小时分布"></div>
+      </section>
+      <section class="card">
+        <div class="row">
+          <h2>高用量排行</h2>
+          <div id="dimension" role="group" aria-label="排行分组"></div>
+        </div>
+        <div class="row">
+          <div id="period" role="group" aria-label="排行时间范围"></div>
+          <span id="denominator"></span>
+        </div>
+        <ol id="list"></ol>
+        <button id="more" hidden>查看更多</button>
+      </section>
+    </div>
+    <footer class="row">
+      <span>仅在本机分析 · 可多选 JSONL 文件，共计最多 32 MiB</span>
+      <button id="download">下载示例</button>
+    </footer>
+  </main>
+</body>
+</html>

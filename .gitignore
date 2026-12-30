@@ -1,0 +1,17 @@
+*.jsonl
+*.zst
+*.ndjson
+*.json
+*.log
+*.csv
+*.zip
+*.db
+*.sqlite*
+logs/
+sessions/
+private/
+exports/
+.env
+.env.*
+.DS_Store
+node_modules/
