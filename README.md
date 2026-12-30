@@ -1,10 +1,20 @@
 # AI 用量看板
 
-在本机分析指定用量日志，返回去重后的 Token 统计、趋势和匿名排行。 可以直接打开离线看板，也可以在 AI 客户端里提问。
+在本机分析指定用量日志，返回去重后的 Token 统计、趋势和匿名排行。可以直接打开离线看板，也可以在 AI 客户端里提问。
+
+**[下载通用 ZIP](https://github.com/ysa688422-png/ai-usage-dashboard/releases/latest/download/ai-usage-dashboard.zip)**　·　**[下载 Claude Desktop 扩展包](https://github.com/ysa688422-png/ai-usage-dashboard/releases/latest/download/ai-usage-dashboard.mcpb)**　·　[版本与校验值](https://github.com/ysa688422-png/ai-usage-dashboard/releases/latest)
+
+| 想怎么用 | 第一步 |
+| --- | --- |
+| Codex、Claude Code、Cursor 等本地 MCP 客户端 | 解压通用 ZIP，双击 `start.html`，选择客户端并复制配置 |
+| 支持安装本地扩展的 Claude Desktop | 在扩展管理中导入 `.mcpb` 文件。初次使用可以不选本地文件 |
+| 只想查看图表 | 解压通用 ZIP 后双击 `index.html`，不需要接入 AI |
+
+![内置虚构数据的用量趋势和时段分布](docs/dashboard.png)
 
 ## 连接 AI 客户端
 
-在支持本机 MCP 标准输入输出的客户端里添加 `node`，参数是 `mcp/server.cjs` 的绝对路径。需要 Node.js 20 或更新版本，无需 npm 依赖。下载后双击 `start.html` 即可生成对应路径的配置。
+在支持本机 MCP 标准输入输出的客户端里添加 `node`，参数是 `mcp/server.cjs` 的绝对路径。需要 Node.js 20 或更新版本，无需 npm 依赖。可以先让 AI 调用 `usage_demo` 试用虚构示例。
 
 [安装指南](docs/安装指南.md) · [隐私说明](docs/隐私说明.md)
 
@@ -13,7 +23,14 @@
 | `usage_demo` | 用 35 天虚构数据试用，含 1 条重复记录。去重后为 840 笔，共 3,327,380 Token |
 | `usage_summary` | 汇总使用者在启动时指定的 `USAGE_FILE`，只返回统计、趋势和匿名排行 |
 
-`days` 可选 7、14、30。这个参数只控制每日趋势，摘要和前五名排行覆盖所有有效记录。 本地 MCP 工具不主动联网。AI 客户端可能把结果转发给模型，请先用演示数据。
+`days` 可选 7、14、30。这个参数只控制每日趋势，摘要和前五名排行覆盖所有有效记录。本地 MCP 工具不主动联网。AI 客户端可能把结果转发给模型，请先用演示数据。
+
+<details>
+<summary>查看安装向导截图</summary>
+
+![使用示例路径的安装向导](docs/connect.png)
+
+</details>
 
 ## 离线看板
 
